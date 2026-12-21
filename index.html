@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallBase 콜베이스 소개</title>
+<meta name="claude:search" content="CallBase(콜베이스) 연구를 소개하는 모바일 책자. 한 화면에 한 쪽씩, 옆으로 넘기거나 이전·다음 버튼과 목차로 이동하며 읽는다. 환자 호출을 의료기록과 연결해 간호사에게 확인할 정보와 근거를 보여 주는 시스템의 문제, 작동 방식, 달라진 점, 실험, 시연, 한계를 12쪽으로 다루고, 실험 결과와 시연 화면 자리는 준비 중으로 표시되어 있다. 카드뉴스나 넘겨 보는 슬라이드와 비슷한 형식이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 배치: 휴대폰 한 화면 = 책자 한 쪽. 옆으로 넘겨 12쪽을 읽는다(세로 스크롤 없음). 강조색은 병실 문 위 호출등의 주황. */
+:root{--paper:#F2F6F7;--surface:#FFFFFF;--ink:#10262D;--muted:#566B72;--line:#D3DDE0;--call:#D9501A;--call-soft:#FBE9E0;--ok:#0C7767;--ok-soft:#DDF1EC;--wait:#6B5A1E;--wait-soft:#F4EDD3;
+--display:"Hahmlet","AppleMyungjo","Batang",serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0C191D;--surface:#14252A;--ink:#E5EEF0;--muted:#94A9AF;--line:#273B41;--call:#FF7F45;--call-soft:#3A2218;--ok:#45C4AA;--ok-soft:#14352F;--wait:#E0C877;--wait-soft:#332C14}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0C191D;--surface:#14252A;--ink:#E5EEF0;--muted:#94A9AF;--line:#273B41;--call:#FF7F45;--call-soft:#3A2218;--ok:#45C4AA;--ok-soft:#14352F;--wait:#E0C877;--wait-soft:#332C14}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;display:flex;justify-content:center}
+.book{width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;position:relative}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px}h3{font-size:18px}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;line-height:1.5;white-space:nowrap;background:var(--wait-soft);color:var(--wait)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.note{font-size:13px;line-height:1.55;color:var(--muted)}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible+label{outline:2px solid var(--call);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="book">
+
+<style>
+.top{flex:none;padding:14px 20px 10px;display:flex;flex-direction:column;gap:10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:9px}
+.lamp{width:10px;height:10px;border-radius:50%;background:var(--call);box-shadow:0 0 0 4px var(--call-soft)}
+.bar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bar i{height:3px;border-radius:2px;background:var(--line)}.bar i.on{background:var(--call)}
+.pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.pg{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;gap:10px;align-items:center}
+.pg b{color:var(--call);font-weight:500}
+</style>
+<div class="top">
+  <div class="top-row"><span class="brand"><span class="lamp" aria-hidden="true"></span>CALLBASE · 콜베이스</span><span id="ch">표지</span></div>
+  <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<main class="pages" id="pages">
+
+<style>
+#cover{justify-content:center;gap:18px}
+h1{font-size:40px;line-height:1.2}
+h1 em{font-style:normal;color:var(--call)}
+.lede{font-size:17px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps li{border-top:3px solid var(--line);padding-top:8px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:5px}
+.steps li.is-done{border-color:var(--ok)}.steps li.is-now{border-color:var(--call)}
+.steps small{font-size:11px;font-weight:600;color:var(--muted)}
+.steps .is-done small{color:var(--ok)}.steps .is-now small{color:var(--call)}
+.swipe{font-size:14px;font-weight:600;color:var(--call)}
+</style>
+<section class="page" id="cover" data-ch="표지">
+  <p><span class="chip">임시판 · 2026. 12. 22.</span></p>
+  <h1>같은 요청,<br><em>다른 환자.</em></h1>
+  <p class="lede">콜베이스는 환자의 호출을 그 환자의 의료기록과 연결해, 간호사가 먼저 확인해야 할 정보와 그 근거를 함께 보여 주는 시스템입니다.</p>
+  <ol class="steps" aria-label="진행 상황">
+    <li class="is-done"><small>완료</small>연구 설계</li>
+    <li class="is-now"><small>진행 중</small>가상 기록 점검</li>
+    <li><small>예정</small>비교 실험</li>
+    <li><small>예정</small>시연</li>
+  </ol>
+  <p class="note">실험 결과와 시연 화면은 준비되는 대로 이 주소에 그대로 올라옵니다.</p>
+  <p class="swipe">옆으로 넘겨 보세요 →</p>
+</section>
+
+<style>
+.same{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.same input{position:absolute;opacity:0;pointer-events:none}
+.same label{text-align:center;font-weight:600;font-size:15px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.same input:checked+label{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.same .panel{grid-column:1/-1;display:none;flex-direction:column;gap:12px;margin-top:4px}
+#pt-a:checked~.panel-a,#pt-b:checked~.panel-b{display:flex}
+.say{font-family:var(--display);font-size:22px;font-weight:700;text-align:center;padding:14px 12px;border-radius:14px;background:var(--call-soft);color:var(--call)}
+.say small{display:block;font-family:var(--body);font-size:12px;font-weight:500;margin-bottom:2px}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;align-items:baseline}
+.rec time,.rec .k{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.verdict{font-weight:600;font-size:15px;padding-top:10px;border-top:1px dashed var(--line)}
+.verdict.stop{color:var(--call)}.verdict.go{color:var(--ok)}
+</style>
+<section class="page" id="problem" data-ch="문제">
+  <p class="pg"><b>02</b>문제</p>
+  <h2>호출 내용만으로는 환자의 상태를 알 수 없습니다</h2>
+  <p class="say"><small>두 환자가 똑같이 말합니다</small>“물 좀 주세요”</p>
+  <div class="same">
+    <input type="radio" name="pt" id="pt-a" checked><label for="pt-a">환자 A</label>
+    <input type="radio" name="pt" id="pt-b"><label for="pt-b">환자 B</label>
+    <div class="panel panel-a card">
+      <div class="rec"><span class="k">상태</span><span>오후 검사를 앞두고 금식 중</span><time>08:00</time><span>오더 · 검사 전 금식 유지</span></div>
+      <p class="verdict stop">물을 드리기 전에 금식 오더부터 확인해야 합니다.</p>
+    </div>
+    <div class="panel panel-b card">
+      <div class="rec"><span class="k">상태</span><span>식이 제한 없음</span><time>—</time><span>금식 관련 기록 없음</span></div>
+      <p class="verdict go">일반 요청으로 바로 전달하면 됩니다.</p>
+    </div>
+  </div>
+  <p class="note">환자 A와 B를 눌러 비교해 보세요. 이해를 돕기 위한 가상 예시입니다.</p>
+</section>
+
+<style>
+.num{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--call);border:1px solid var(--call);border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center}
+.ex{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ex .lab{font-size:12px;font-weight:600;color:var(--muted)}
+.ex .q{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.45}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tags li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;font-size:15px}
+.tags .k,.tl time{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.tl li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline}
+.tl .old{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.tl .valid{color:var(--ok);font-weight:600}
+</style>
+<section class="page" id="understand" data-ch="작동 방식 1/3">
+  <p class="pg"><b>03</b>작동 방식 · 첫째</p>
+  <span class="num" aria-hidden="true">1</span>
+  <h2>환자의 말을 이해합니다</h2>
+  <p>“아파요” 한 가지로 분류하지 않습니다. 무엇을 요청하는지, 어떤 증상인지, 언제부터인지를 나눠서 정리합니다.</p>
+  <div class="card ex">
+    <span class="lab">가상 예시</span>
+    <p class="q">“아까부터 어지럽고 화장실도 가고 싶어요”</p>
+    <ul class="tags">
+      <li><span class="k">증상</span><span>어지러움</span></li>
+      <li><span class="k">시점</span><span>아까부터</span></li>
+      <li><span class="k">요청</span><span>화장실 이동</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="find" data-ch="작동 방식 2/3">
+  <p class="pg"><b>04</b>작동 방식 · 둘째</p>
+  <span class="num" aria-hidden="true">2</span>
+  <h2>필요한 기록을 찾습니다</h2>
+  <p>환자의 기록 전체를 넘기지 않고, 이 호출에 필요한 기록만 골라냅니다. 환자가 직접 말하지 않은 정보도 포함합니다.</p>
+  <div class="card ex">
+    <span class="lab">가상 예시 · 화장실 이동 요청에서 찾는 기록</span>
+    <ul class="tags">
+      <li><span class="k">찾음</span><span>낙상 위험도 평가</span></li>
+      <li><span class="k">찾음</span><span>최근 투약 기록</span></li>
+      <li><span class="k">제외</span><span>호출과 관계없는 검사 결과</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="verify" data-ch="작동 방식 3/3">
+  <p class="pg"><b>05</b>작동 방식 · 셋째</p>
+  <span class="num" aria-hidden="true">3</span>
+  <h2>지금도 맞는 기록인지 확인합니다</h2>
+  <p>기록에 적혀 있다고 지금도 유효한 것은 아닙니다. 시간 순서와 변경·취소 여부를 따져, 현재 상태를 설명하는 기록만 근거로 씁니다.</p>
+  <div class="card ex">
+    <span class="lab">가상 예시 · 같은 환자의 하루</span>
+    <ul class="tl">
+      <li><time>08:00</time><span class="old">금식 유지 오더</span></li>
+      <li><time>11:00</time><span class="valid">금식 해제 오더 · 지금 유효</span></li>
+      <li><time>12:00</time><span>환자 호출 “물 좀 주세요”</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.nurse{display:flex;flex-direction:column;gap:10px}
+.nurse>div{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:15px;align-items:baseline}
+.nurse .k{font-size:12px;font-weight:600;color:var(--muted)}
+.nurse time{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.rules{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+</style>
+<section class="page" id="deliver" data-ch="작동 방식 · 전달">
+  <p class="pg"><b>06</b>작동 방식 · 전달</p>
+  <h2>정리한 내용은 근거와 함께 간호사에게 갑니다</h2>
+  <div class="card nurse">
+    <div><span class="k">호출 요약</span><span>물 요청 <time>12:00</time></span></div>
+    <div><span class="k">확인할 사항</span><span>금식은 11:00에 해제됨</span></div>
+    <div><span class="k">근거 기록</span><span>오더 <time>11:00</time> “금식 해제”</span></div>
+  </div>
+  <p class="note">간호사 화면에 보이는 내용의 가상 예시입니다.</p>
+  <ul class="rules">
+    <li>긴급 호출은 분석을 기다리지 않고 먼저 전달합니다.</li>
+    <li>근거가 부족하면 결론을 내지 않고 “확인 필요”로 남깁니다.</li>
+    <li>진단하거나 처치를 결정하지 않습니다. 판단은 의료진이 합니다.</li>
+  </ul>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;font-size:12px;font-weight:600;color:var(--muted);padding:0 16px}
+.diff{display:flex;flex-direction:column;margin:0}
+.diff>div{display:grid;gap:3px;padding:9px 0;border-bottom:1px solid var(--line)}
+.diff>div:last-child{border-bottom:0;padding-bottom:0}.diff>div:first-child{padding-top:0}
+.diff dt{font-size:12px;font-weight:600;color:var(--muted)}
+.diff dd{margin:0;display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.5}
+.diff .from{color:var(--muted)}.diff .arrow{color:var(--call);text-align:center}.diff .to{font-weight:600}
+</style>
+<section class="page" id="changes" data-ch="달라진 점">
+  <p class="pg"><b>07</b>달라진 점</p>
+  <h2>해커톤 버전에서 달라진 점</h2>
+  <p class="note">성균관대학교 2026 AI+X 해커톤에서 처음 발표했습니다. 화면은 그대로 두고 안쪽에서 일하는 방식을 바꾸고 있습니다.</p>
+  <div class="cols" aria-hidden="true"><span>해커톤 버전</span><span></span><span>발전 버전 (개발 중)</span></div>
+  <dl class="diff card">
+    <div><dt>호출 이해</dt><dd><span class="from">한 가지 유형으로 분류</span><span class="arrow">→</span><span class="to">요청·증상·시간을 나눠 정리</span></dd></div>
+    <div><dt>기록 활용</dt><dd><span class="from">기록 전체를 한꺼번에 대조</span><span class="arrow">→</span><span class="to">필요한 기록만 선별</span></dd></div>
+    <div><dt>근거 확인</dt><dd><span class="from">인용문이 원문에 있는지 확인</span><span class="arrow">→</span><span class="to">지금도 유효한지까지 확인</span></dd></div>
+    <div><dt>검증 방법</dt><dd><span class="from">대표 사례 시연</span><span class="arrow">→</span><span class="to">같은 조건에서 비교 실험</span></dd></div>
+  </dl>
+</section>
+
+<style>
+.exps{list-style:none;margin:0;display:flex;flex-direction:column;gap:10px}
+.exps li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.exps li+li{padding-top:10px;border-top:1px solid var(--line)}
+.exps li span:first-child{flex:1}
+.empty{flex:1;min-height:96px;border:1.5px dashed var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--muted)}
+</style>
+<section class="page" id="q1" data-ch="실험 1/3">
+  <p class="pg"><b>08</b>실험 · 첫째 질문<span class="chip">결과 준비 중</span></p>
+  <h2>환자의 말을 잘 이해하는가</h2>
+  <ul class="exps card">
+    <li><span>호출을 정리하는 형식 비교: 정해진 유형 고르기와 의미를 나눠 적기</span></li>
+    <li><span>이해 방법 비교: 키워드 규칙과 언어모델</span></li>
+  </ul>
+  <p class="empty">결과 표와 틀린 사례 분석이 들어갈 자리입니다.</p>
+</section>
+
+<section class="page" id="q2" data-ch="실험 2/3">
+  <p class="pg"><b>09</b>실험 · 둘째 질문<span class="chip">결과 준비 중</span></p>
+  <h2>필요한 기록을 잘 찾는가</h2>
+  <ul class="exps card">
+    <li><span>검색 방법 비교: 키워드, 유형별 고정 목록, 맥락 기반</span></li>
+    <li><span>목적·시간·이전 호출 정보를 하나씩 뺐을 때 달라지는 정도</span></li>
+  </ul>
+  <p class="empty">결과 표와 틀린 사례 분석이 들어갈 자리입니다.</p>
+</section>
+
+<section class="page" id="q3" data-ch="실험 3/3">
+  <p class="pg"><b>10</b>실험 · 셋째 질문<span class="chip">결과 준비 중</span></p>
+  <h2>찾은 기록이 지금도 맞는지 확인하는가</h2>
+  <ul class="exps card">
+    <li><span>확인 규칙 비교: 최신순, 기본 규칙, 시간·정정·충돌까지 보는 규칙</span></li>
+    <li><span>세 단계를 모두 연결했을 때 해커톤 방식과의 차이</span></li>
+  </ul>
+  <p class="empty">결과 표와 틀린 사례 분석이 들어갈 자리입니다.<br>측정하지 않은 숫자는 싣지 않습니다.</p>
+</section>
+
+<style>
+.shots{flex:1;min-height:220px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:3fr 2fr;gap:10px}
+.shot{border:1.5px dashed var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;font-size:14px;font-weight:600}
+.shot small{font-size:12px;font-weight:400;color:var(--muted)}
+.shot.wide{grid-column:1/-1}
+</style>
+<section class="page" id="demo" data-ch="시연">
+  <p class="pg"><b>11</b>시연<span class="chip">화면 준비 중</span></p>
+  <h2>세 화면이 함께 움직입니다</h2>
+  <p class="note">환자가 휴대폰에서 호출하면 담당 간호사의 휴대폰과 스테이션 모니터에 같은 호출이 근거와 함께 나타납니다.</p>
+  <div class="shots">
+    <div class="shot">환자 화면<small>호출·문의 입력</small></div>
+    <div class="shot">간호사 화면<small>확인 사항과 근거</small></div>
+    <div class="shot wide">스테이션 모니터<small>병동 전체 호출 현황</small></div>
+  </div>
+</section>
+
+<style>
+.limits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.limits li{padding-left:14px;border-left:3px solid var(--line);font-size:14px;line-height:1.55}
+.limits b{display:block;font-weight:600;font-size:15px}
+.end{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+</style>
+<section class="page" id="limits" data-ch="한계">
+  <p class="pg"><b>12</b>데이터와 한계</p>
+  <h2>이 연구가 말할 수 있는 것과 없는 것</h2>
+  <ul class="limits">
+    <li><b>가상 환자 기록으로 실험합니다.</b>실제 환자 정보는 쓰지 않습니다. 기록은 직접 만들고 공개된 의료·간호 문헌과 대조해 점검하고 있습니다.</li>
+    <li><b>의료진의 검수를 거치기 전입니다.</b>문헌 대조는 임상 전문가의 확인을 대신하지 않습니다.</li>
+    <li><b>방법끼리의 비교까지만 주장합니다.</b>실제 병원에서의 정확도나 안전성을 입증한 것은 아닙니다.</li>
+    <li><b>실제 병원 시스템과는 연결하지 않았습니다.</b>환자 정보를 병원 밖으로 보내지 않는 구성을 기본으로 설계했고, 연동은 후속 과제입니다.</li>
+  </ul>
+  <p class="note end">CallBase 콜베이스 · 성균관대학교<br>팀 소개와 문의처는 곧 추가됩니다.</p>
+</section>
+
+</main>
+
+<style>
+.bottom{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 20px 14px;border-top:1px solid var(--line)}
+.bottom button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600}
+.bottom #next{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bottom button:disabled{opacity:.35;cursor:default}
+.bottom #count{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.toc{position:absolute;inset:0;z-index:10;background:var(--paper);display:flex;flex-direction:column;gap:12px;padding:16px 20px;overflow-y:auto}
+.toc[hidden]{display:none}
+.toc-head{display:flex;justify-content:space-between;align-items:center}
+.toc-head button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 14px;font-size:14px;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.toc a{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px}
+.toc a .n{font-family:var(--mono);font-size:12px;color:var(--call)}
+.toc a[aria-current]{font-weight:600}
+</style>
+<div class="bottom">
+  <button type="button" id="prev" disabled>← 이전</button>
+  <button type="button" id="tocBtn" aria-haspopup="dialog">목차<span id="count">1 / 12</span></button>
+  <button type="button" id="next">다음 →</button>
+</div>
+
+<div class="toc" id="toc" role="dialog" aria-modal="true" aria-label="목차" hidden>
+  <div class="toc-head"><h2>목차</h2><button type="button" id="tocClose">닫기</button></div>
+  <ol>
+    <li><a href="#cover"><span class="n">01</span>표지</a></li>
+    <li><a href="#problem"><span class="n">02</span>문제: 같은 요청, 다른 환자</a></li>
+    <li><a href="#understand"><span class="n">03</span>환자의 말을 이해합니다</a></li>
+    <li><a href="#find"><span class="n">04</span>필요한 기록을 찾습니다</a></li>
+    <li><a href="#verify"><span class="n">05</span>지금도 맞는지 확인합니다</a></li>
+    <li><a href="#deliver"><span class="n">06</span>간호사에게 전달</a></li>
+    <li><a href="#changes"><span class="n">07</span>해커톤 버전에서 달라진 점</a></li>
+    <li><a href="#q1"><span class="n">08</span>실험: 말을 잘 이해하는가<span class="chip">준비 중</span></a></li>
+    <li><a href="#q2"><span class="n">09</span>실험: 기록을 잘 찾는가<span class="chip">준비 중</span></a></li>
+    <li><a href="#q3"><span class="n">10</span>실험: 지금도 맞는지 확인하는가<span class="chip">준비 중</span></a></li>
+    <li><a href="#demo"><span class="n">11</span>시연<span class="chip">준비 중</span></a></li>
+    <li><a href="#limits"><span class="n">12</span>데이터와 한계</a></li>
+  </ol>
+</div>
+
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var sc=$('pages'),pages=[].slice.call(sc.querySelectorAll('.page')),N=pages.length;
+  var segs=[].slice.call(document.querySelectorAll('.bar i'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var toc=$('toc'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0;
+
+  function paint(i){
+    cur=i;
+    $('count').textContent=(i+1)+' / '+N;
+    $('ch').textContent=pages[i].dataset.ch;
+    segs.forEach(function(s,k){s.classList.toggle('on',k<=i)});
+    links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    $('prev').disabled=i===0;$('next').disabled=i===N-1;
+    try{history.replaceState(null,'','#'+pages[i].id)}catch(e){}
+  }
+  function go(i,instant){
+    i=Math.max(0,Math.min(N-1,i));
+    sc.scrollTo({left:i*sc.clientWidth,behavior:(instant||calm)?'auto':'smooth'});
+    if(instant||calm)paint(i);
+  }
+  function fromHash(){var id=location.hash.slice(1);for(var k=0;k<N;k++)if(pages[k].id===id)return k;return -1}
+
+  var tick=0;
+  sc.addEventListener('scroll',function(){
+    if(tick)return;
+    tick=requestAnimationFrame(function(){tick=0;var i=Math.round(sc.scrollLeft/sc.clientWidth);if(i!==cur&&i>=0&&i<N)paint(i)});
+  },{passive:true});
+  $('prev').addEventListener('click',function(){go(cur-1)});
+  $('next').addEventListener('click',function(){go(cur+1)});
+
+  function openToc(){toc.hidden=false;(links[cur]||links[0]).focus()}
+  function closeToc(){toc.hidden=true;$('tocBtn').focus()}
+  $('tocBtn').addEventListener('click',openToc);
+  $('tocClose').addEventListener('click',closeToc);
+  links.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();toc.hidden=true;go(k,true)})});
+
+  document.addEventListener('keydown',function(e){
+    if(!toc.hidden){if(e.key==='Escape')closeToc();return}
+    if(e.target&&e.target.tagName==='INPUT')return;
+    if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);
+  });
+  addEventListener('hashchange',function(){var k=fromHash();if(k>=0&&k!==cur)go(k,true)});
+  addEventListener('resize',function(){go(cur,true)});
+
+  function start(d){var k=fromHash();if(k<0)k=(d&&d.i)|0;if(k>0)go(k,true)}
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot)hot.snapshot(function(){return {i:cur}});
+  if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
