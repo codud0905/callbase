@@ -37,7 +37,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible+label{o
 .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);letter-spacing:.01em}
 .logo{width:30px;height:20px;flex:none}
-.bar{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
+.bar{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
 .bar i{height:3px;border-radius:2px;background:var(--line)}.bar i.on{background:var(--call)}
 .pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .pages::-webkit-scrollbar{display:none}
@@ -48,7 +48,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible+label{o
 </style>
 <div class="top">
   <div class="top-row"><span class="brand"><svg class="logo" viewBox="0 0 60 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--brand-b)"/><circle cx="40" cy="20" r="18" fill="var(--brand-y)"/><path d="M30 5.1a18 18 0 0 1 0 29.8a18 18 0 0 1 0-29.8z" fill="var(--deep)"/><path d="M30 13v14M23 20h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>CALLBASE · 콜베이스</span><span id="ch">영상</span></div>
-  <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 
 <main class="pages" id="pages">
@@ -282,8 +282,18 @@ h1 em{font-style:normal;color:var(--call)}
 .shots img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
 .shots figcaption{font-size:12px;font-weight:700;color:var(--muted)}
 </style>
+<section class="page" id="walk" data-ch="시연 영상">
+  <p class="pg"><b>11</b>시연 영상</p>
+  <h2>세 기능을<br>시연 화면으로 보기</h2>
+  <video class="promo" controls playsinline muted preload="metadata" poster="data:image/jpeg;base64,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">
+    <source src="video/callbase_demo.mp4" type="video/mp4">
+  </video>
+  <p class="note">가상 병동 시연을 녹화한 2분 52초 영상입니다. 합성 의료기록을 썼고, 응답을 기다리는 시간은 일부 줄였습니다. 소리는 없습니다.</p>
+  <p class="stat">전체 화면으로 보면 휴대폰 속 글씨가 잘 보입니다.</p>
+</section>
+
 <section class="page" id="demo" data-ch="최종 프로토타입">
-  <p class="pg"><b>11</b>최종 프로토타입</p>
+  <p class="pg"><b>12</b>최종 프로토타입</p>
   <h2>화면 세 개가 같이 움직입니다</h2>
   <p class="note">가상 환자 6명, 간호사 2명의 병동입니다. 환자가 버튼·글·음성으로 부르면 담당 간호사 휴대폰과 스테이션에 같은 호출이 뜹니다.</p>
   <div class="shots">
@@ -303,7 +313,7 @@ h1 em{font-style:normal;color:var(--call)}
 .diff .from{color:var(--muted)}.diff .arrow{color:var(--call);text-align:center;font-weight:700}.diff .to{font-weight:700;color:var(--call)}
 </style>
 <section class="page" id="ai" data-ch="AI가 쓰이는 곳">
-  <p class="pg"><b>12</b>AI가 쓰이는 곳</p>
+  <p class="pg"><b>13</b>AI가 쓰이는 곳</p>
   <h2>AI는 돕고,<br>규칙과 간호사가 확인합니다</h2>
   <dl class="uses card">
     <div><dt>음성 입력</dt><dd>말한 요청을 글로 바꿈<span>Whisper · 버튼과 글은 바로 접수</span></dd></div>
@@ -315,7 +325,7 @@ h1 em{font-style:normal;color:var(--call)}
   <p class="note">호출 접수, 처리 상태, 교대 목록은 AI 없이도 작동합니다. 판단은 간호사가 합니다. 가상 병동 시연본 기준.</p>
 </section>
 <section class="page" id="changes" data-ch="달라진 점">
-  <p class="pg"><b>13</b>달라진 점</p>
+  <p class="pg"><b>14</b>달라진 점</p>
   <h2>해커톤 이후 바뀐 것</h2>
   <p class="note">2026 AI+X 해커톤 금상 버전에서 세 기능을 이어받아 최종 프로토타입으로 다듬었습니다.</p>
   <div class="cols" aria-hidden="true"><span>해커톤 때</span><span></span><span>최종 프로토타입</span></div>
@@ -344,7 +354,7 @@ h1 em{font-style:normal;color:var(--call)}
 .empty{flex:1;min-height:96px;border:1.5px dashed var(--call);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--muted)}
 </style>
 <section class="page" id="q1" data-ch="실험">
-  <p class="pg"><b>14</b>실험</p>
+  <p class="pg"><b>15</b>실험</p>
   <h2>세 가지 질문으로 실험했습니다</h2>
   <ol class="xq">
     <li class="card"><span class="lab">실험 1 · 규칙만으로 어디까지 판단하나요?</span><p>직접 만든 규칙(Rule-J)이 새 가상 호출 168건 중 <b>149건</b>을 통과했습니다(이전 규칙 106건). 다만 기록 유형 정보가 빠지면 정답률이 89.8%에서 64.8%로 떨어집니다.</p></li>
@@ -361,7 +371,7 @@ h1 em{font-style:normal;color:var(--call)}
 .end{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 </style>
 <section class="page" id="limits" data-ch="한계">
-  <p class="pg"><b>15</b>한계</p>
+  <p class="pg"><b>16</b>한계</p>
   <h2>결과를 볼 때 알아 둘 점</h2>
   <ul class="limits">
     <li><b>가상 환자 기록으로만 실험합니다.</b>실제 환자 정보는 쓰지 않습니다. 가상 기록과 임시 정답은 같은 AI가 만들었고, 정답 837건을 다시 검토해 69건을 고쳤습니다.</li>
@@ -400,7 +410,7 @@ h1 em{font-style:normal;color:var(--call)}
 </style>
 <div class="bottom">
   <button type="button" id="prev" disabled>← 이전</button>
-  <button type="button" id="tocBtn" aria-haspopup="dialog">목차<span id="count">1 / 15</span></button>
+  <button type="button" id="tocBtn" aria-haspopup="dialog">목차<span id="count">1 / 16</span></button>
   <button type="button" id="next">다음 →</button>
 </div>
 
@@ -417,11 +427,12 @@ h1 em{font-style:normal;color:var(--call)}
     <li><a href="#ask"><span class="n">08</span>기능 ① 환자·보호자 문의</a></li>
     <li><a href="#respond"><span class="n">09</span>기능 ② 간호사 호출 대응</a></li>
     <li><a href="#handoff"><span class="n">10</span>기능 ③ 교대 인수인계</a></li>
-    <li><a href="#demo"><span class="n">11</span>최종 프로토타입 화면</a></li>
-    <li><a href="#ai"><span class="n">12</span>AI가 쓰이는 곳</a></li>
-    <li><a href="#changes"><span class="n">13</span>해커톤 이후 바뀐 것</a></li>
-    <li><a href="#q1"><span class="n">14</span>세 가지 실험</a></li>
-    <li><a href="#limits"><span class="n">15</span>결과를 볼 때 알아 둘 점</a></li>
+    <li><a href="#walk"><span class="n">11</span>시연 영상</a></li>
+    <li><a href="#demo"><span class="n">12</span>최종 프로토타입 화면</a></li>
+    <li><a href="#ai"><span class="n">13</span>AI가 쓰이는 곳</a></li>
+    <li><a href="#changes"><span class="n">14</span>해커톤 이후 바뀐 것</a></li>
+    <li><a href="#q1"><span class="n">15</span>세 가지 실험</a></li>
+    <li><a href="#limits"><span class="n">16</span>결과를 볼 때 알아 둘 점</a></li>
   </ol>
 </div>
 
